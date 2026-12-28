@@ -1,7 +1,8 @@
 # mpv hardware video decoding on the Radxa Rock 5B (RK3588) — mainline kernel
 
-![CPU load comparison: software decode 72% of one core vs 48% (V4L2 request
-copy), 14% (gpu-next) and 7% (zero-copy dmabuf)](docs/comparison.png)
+Also available in German: [README.de.md](README.de.md)
+
+![CPU load by codec: H.264 46%→5%, HEVC 72%→7%, AV1 82%→4% of one CPU core, software vs VPU hardware decoding](docs/comparison.png)
 
 Get **H.264, HEVC, VP9, MPEG-2, VP8 and AV1** decoding on the RK3588's video
 processor (VPU) instead of the CPU cores, using mainline (upstream) kernels.
@@ -11,8 +12,8 @@ Tested on: Radxa Rock 5B (RK3588, 8 GB), Armbian-style image, kernel
 **7.3.10-edge-rockchip64** (upstream 7.x), Debian-based userland, Wayland
 desktop. Verified 2026-12-28/29.
 
-Measured on 1080p HEVC: **~72 % of one core (software) → 7–14 % of one core
-(hardware decode on the VPU)**.
+Measured on 1080p30 (share of one CPU core, software → hardware zero-copy):
+**H.264 46 % → 5 %, HEVC 72 % → 7 %, AV1 82 % → 4 %**.
 
 ## Quick start
 

@@ -1,34 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540" font-family="DejaVu Sans, Arial, sans-serif">
-  <rect width="900" height="540" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="575" viewBox="0 0 900 575" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="900" height="575" fill="#ffffff"/>
 
   <!-- Title -->
-  <text x="40" y="46" font-size="25" font-weight="bold" fill="#1a1a1a">Rock 5B (RK3588) — 1080p HEVC playback, CPU load</text>
+  <text x="40" y="46" font-size="25" font-weight="bold" fill="#1a1a1a">Rock 5B (RK3588) — 1080p30 playback, CPU load by codec</text>
   <text x="40" y="74" font-size="15" fill="#666666">Share of one CPU core (100% = one core fully busy). Lower is better.</text>
 
-  <!-- Row 1: software 72% -->
-  <text x="330" y="145" font-size="15" fill="#333333" text-anchor="end">Software decode (stock mpv)</text>
-  <rect x="345" y="122" width="464" height="36" rx="6" fill="#d9534f"/>
-  <text x="819" y="146" font-size="16" font-weight="bold" fill="#d9534f">72%</text>
+  <!-- ===== H.264 group ===== -->
+  <text x="40" y="112" font-size="16" font-weight="bold" fill="#1a1a1a">H.264</text>
+  <text x="300" y="143" font-size="14" fill="#333333" text-anchor="end">software</text>
+  <rect x="315" y="122" width="276" height="30" rx="5" fill="#d9534f"/>
+  <text x="601" y="143" font-size="15" font-weight="bold" fill="#d9534f">46%</text>
+  <text x="300" y="181" font-size="14" fill="#333333" text-anchor="end">zero-copy</text>
+  <rect x="315" y="160" width="30" height="30" rx="5" fill="#4f9e63"/>
+  <text x="355" y="181" font-size="15" font-weight="bold" fill="#3c7d4d">5%</text>
 
-  <!-- Row 2: copy 48% -->
-  <text x="330" y="225" font-size="15" fill="#333333" text-anchor="end">V4L2 request — copy (headless)</text>
-  <rect x="345" y="202" width="309" height="36" rx="6" fill="#e8a33d"/>
-  <text x="664" y="226" font-size="16" font-weight="bold" fill="#b57e22">48%</text>
+  <!-- ===== HEVC group ===== -->
+  <text x="40" y="216" font-size="16" font-weight="bold" fill="#1a1a1a">HEVC</text>
+  <text x="300" y="247" font-size="14" fill="#333333" text-anchor="end">software</text>
+  <rect x="315" y="226" width="432" height="30" rx="5" fill="#d9534f"/>
+  <text x="757" y="247" font-size="15" font-weight="bold" fill="#d9534f">72%</text>
+  <text x="300" y="281" font-size="14" fill="#333333" text-anchor="end">copy (headless)</text>
+  <rect x="315" y="260" width="288" height="30" rx="5" fill="#e8a33d"/>
+  <text x="613" y="281" font-size="15" font-weight="bold" fill="#b57e22">48%</text>
+  <text x="300" y="315" font-size="14" fill="#333333" text-anchor="end">gpu-next VO</text>
+  <rect x="315" y="294" width="84" height="30" rx="5" fill="#5b9bd5"/>
+  <text x="409" y="315" font-size="15" font-weight="bold" fill="#3a77ad">14%</text>
+  <text x="300" y="349" font-size="14" fill="#333333" text-anchor="end">zero-copy</text>
+  <rect x="315" y="328" width="42" height="30" rx="5" fill="#4f9e63"/>
+  <text x="367" y="349" font-size="15" font-weight="bold" fill="#3c7d4d">7%</text>
 
-  <!-- Row 3: gpu-next 14% -->
-  <text x="330" y="305" font-size="15" fill="#333333" text-anchor="end">V4L2 request — gpu-next VO</text>
-  <rect x="345" y="282" width="90" height="36" rx="6" fill="#5b9bd5"/>
-  <text x="445" y="306" font-size="16" font-weight="bold" fill="#3a77ad">14%</text>
-
-  <!-- Row 4: zero-copy 7% -->
-  <text x="330" y="385" font-size="15" fill="#333333" text-anchor="end">V4L2 request — zero-copy</text>
-  <rect x="345" y="362" width="45" height="36" rx="6" fill="#4f9e63"/>
-  <text x="400" y="386" font-size="16" font-weight="bold" fill="#3c7d4d">7%</text>
+  <!-- ===== AV1 group ===== -->
+  <text x="40" y="384" font-size="16" font-weight="bold" fill="#1a1a1a">AV1</text>
+  <text x="300" y="415" font-size="14" fill="#333333" text-anchor="end">software</text>
+  <rect x="315" y="394" width="492" height="30" rx="5" fill="#d9534f"/>
+  <text x="817" y="415" font-size="15" font-weight="bold" fill="#d9534f">82%</text>
+  <text x="300" y="453" font-size="14" fill="#333333" text-anchor="end">zero-copy</text>
+  <rect x="315" y="432" width="24" height="30" rx="5" fill="#4f9e63"/>
+  <text x="349" y="453" font-size="15" font-weight="bold" fill="#3c7d4d">4%</text>
 
   <!-- Footer -->
-  <text x="40" y="466" font-size="14" fill="#666666">Hardware rows: decoding runs on the RK3588 VPU (rkvdec); the percentage is CPU time only.</text>
-  <text x="40" y="490" font-size="14" fill="#666666">zero-copy hands frames to the GPU as dmabufs (Wayland session required).</text>
-  <text x="40" y="514" font-size="14" fill="#666666">Measured on kernel 7.3.10-edge-rockchip64, testsrc2 clip, 30 fps. Reproduce: see README.md.</text>
-  <line x1="40" y1="524" x2="860" y2="524" stroke="#e0e0e0" stroke-width="1"/>
-  <text x="40" y="538" font-size="12" fill="#999999">github.com/fraz0815/rock5b-mpv-hwdec</text>
+  <text x="40" y="494" font-size="14" fill="#666666">Hardware bars: decoding runs on the RK3588 VPU — rkvdec for H.264/HEVC, the separate</text>
+  <text x="40" y="514" font-size="14" fill="#666666">AV1 VPU for AV1. zero-copy hands frames to the GPU as dmabufs (Wayland session required).</text>
+  <text x="40" y="538" font-size="14" fill="#666666">Measured on kernel 7.3.10-edge-rockchip64, testsrc2 clips ~8 Mbit/s. Reproduce: see README.md.</text>
+  <line x1="40" y1="552" x2="860" y2="552" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="40" y="569" font-size="12" fill="#999999">github.com/fraz0815/rock5b-mpv-hwdec</text>
 </svg>
