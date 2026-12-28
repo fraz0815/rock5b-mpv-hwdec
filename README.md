@@ -1,5 +1,8 @@
 # mpv hardware video decoding on the Radxa Rock 5B (RK3588) — mainline kernel
 
+![CPU load comparison: software decode 72% of one core vs 48% (V4L2 request
+copy), 14% (gpu-next) and 7% (zero-copy dmabuf)](docs/comparison.png)
+
 Get **H.264, HEVC, VP9, MPEG-2, VP8 and AV1** decoding on the RK3588's video
 processor (VPU) instead of the CPU cores, using mainline (upstream) kernels.
 Should work the same on other RK3588/RK3588S boards with an upstream kernel.
@@ -8,7 +11,7 @@ Tested on: Radxa Rock 5B (RK3588, 8 GB), Armbian-style image, kernel
 **7.3.10-edge-rockchip64** (upstream 7.x), Debian-based userland, Wayland
 desktop. Verified 2026-12-28/29.
 
-Measured on 1080p HEVC: **~77 % of one core (software) → ~5–18 % of one core
+Measured on 1080p HEVC: **~72 % of one core (software) → 7–14 % of one core
 (hardware decode on the VPU)**.
 
 ## Quick start
@@ -101,7 +104,7 @@ exec "$HOME/mpv-v4l2req/bin/mpv" --hwdec=v4l2request "$@"
 ```
 
 Frames are decoded on the VPU and handed to the GPU as DRM PRIME dmabufs
-(zero-copy). Measured on 1080p HEVC: **~13–18 % of one core**.
+(zero-copy). Measured on 1080p HEVC: **~14 % of one core**.
 
 For the leanest path (explicit zero-copy VO, no software fallback):
 
@@ -109,7 +112,7 @@ For the leanest path (explicit zero-copy VO, no software fallback):
 ~/.local/bin/mpv --vo=dmabuf-wayland --hwdec-software-fallback=no some-video.mkv
 ```
 
-Measured: **~5–6 % of one core**.
+Measured: **~7 % of one core**.
 
 ### Headless / over SSH / no Wayland session
 
@@ -121,7 +124,7 @@ memory:
 ~/.local/bin/mpv --hwdec=v4l2request-copy some-video.mkv
 ```
 
-(Heavier CPU use than zero-copy, ~45–60 % of one core for 1080p, but the VPU
+(Heavier CPU use than zero-copy, ~48 % of one core for 1080p, but the VPU
 still does the decoding.)
 
 ### Checking that hardware decoding is really active

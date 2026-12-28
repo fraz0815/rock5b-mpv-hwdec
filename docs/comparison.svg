@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="900" height="540" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="46" font-size="25" font-weight="bold" fill="#1a1a1a">Rock 5B (RK3588) — 1080p HEVC playback, CPU load</text>
+  <text x="40" y="74" font-size="15" fill="#666666">Share of one CPU core (100% = one core fully busy). Lower is better.</text>
+
+  <!-- Row 1: software 72% -->
+  <text x="330" y="145" font-size="15" fill="#333333" text-anchor="end">Software decode (stock mpv)</text>
+  <rect x="345" y="122" width="464" height="36" rx="6" fill="#d9534f"/>
+  <text x="819" y="146" font-size="16" font-weight="bold" fill="#d9534f">72%</text>
+
+  <!-- Row 2: copy 48% -->
+  <text x="330" y="225" font-size="15" fill="#333333" text-anchor="end">V4L2 request — copy (headless)</text>
+  <rect x="345" y="202" width="309" height="36" rx="6" fill="#e8a33d"/>
+  <text x="664" y="226" font-size="16" font-weight="bold" fill="#b57e22">48%</text>
+
+  <!-- Row 3: gpu-next 14% -->
+  <text x="330" y="305" font-size="15" fill="#333333" text-anchor="end">V4L2 request — gpu-next VO</text>
+  <rect x="345" y="282" width="90" height="36" rx="6" fill="#5b9bd5"/>
+  <text x="445" y="306" font-size="16" font-weight="bold" fill="#3a77ad">14%</text>
+
+  <!-- Row 4: zero-copy 7% -->
+  <text x="330" y="385" font-size="15" fill="#333333" text-anchor="end">V4L2 request — zero-copy</text>
+  <rect x="345" y="362" width="45" height="36" rx="6" fill="#4f9e63"/>
+  <text x="400" y="386" font-size="16" font-weight="bold" fill="#3c7d4d">7%</text>
+
+  <!-- Footer -->
+  <text x="40" y="466" font-size="14" fill="#666666">Hardware rows: decoding runs on the RK3588 VPU (rkvdec); the percentage is CPU time only.</text>
+  <text x="40" y="490" font-size="14" fill="#666666">zero-copy hands frames to the GPU as dmabufs (Wayland session required).</text>
+  <text x="40" y="514" font-size="14" fill="#666666">Measured on kernel 7.3.10-edge-rockchip64, testsrc2 clip, 30 fps. Reproduce: see README.md.</text>
+  <line x1="40" y1="524" x2="860" y2="524" stroke="#e0e0e0" stroke-width="1"/>
+  <text x="40" y="538" font-size="12" fill="#999999">github.com/fraz0815/rock5b-mpv-hwdec</text>
+</svg>
