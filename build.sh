@@ -84,6 +84,46 @@ echo "== installing wrapper =="
 mkdir -p "$HOME/.local/bin"
 install -m 755 "$SCRIPT_DIR/mpv-wrapper.sh" "$HOME/.local/bin/mpv"
 
+echo
+echo "== desktop integration (file managers) =="
+# Point a user-level mpv.desktop at the wrapper and register it as the
+# default handler for common video files, so double-clicking in Nautilus &
+# friends uses the VPU build. Best effort; failures are not fatal.
+(
+    APPDIR="$HOME/.local/share/applications"
+    mkdir -p "$APPDIR"
+    if [ -f /usr/share/applications/mpv.desktop ]; then
+        install -m 644 /usr/share/applications/mpv.desktop "$APPDIR/mpv.desktop"
+    elif [ ! -f "$APPDIR/mpv.desktop" ]; then
+        cat > "$APPDIR/mpv.desktop" <<DESK
+[Desktop Entry]
+Type=Application
+Name=mpv (VPU hardware decoding)
+GenericName=Multimedia player
+Comment=mpv built with V4L2 Request API hardware decoding
+Exec=$HOME/.local/bin/mpv --player-operation-mode=pseudo-gui -- %U
+TryExec=$HOME/.local/bin/mpv
+Icon=mpv
+Terminal=false
+Categories=AudioVideo;Video;Player;
+MimeType=video/mp4;video/x-matroska;video/x-msvideo;video/quicktime;video/webm;video/mpeg;video/mp2t;video/3gpp;video/x-flv;video/x-ms-wmv;video/ogg;
+DESK
+    fi
+    # Repoint an existing entry at the wrapper (unless it already does)
+    if [ -f "$APPDIR/mpv.desktop" ] && ! grep -q "$HOME/.local/bin/mpv" "$APPDIR/mpv.desktop"; then
+        sed -i "s|^Exec=.*|Exec=$HOME/.local/bin/mpv --player-operation-mode=pseudo-gui -- %U|; s|^TryExec=.*|TryExec=$HOME/.local/bin/mpv|" "$APPDIR/mpv.desktop"
+    fi
+    if command -v xdg-mime >/dev/null 2>&1; then
+        for m in video/mp4 video/x-matroska video/x-msvideo video/quicktime \
+                 video/webm video/mpeg video/mp2t video/3gpp video/x-flv \
+                 video/x-ms-wmv video/ogg application/ogg; do
+            xdg-mime default mpv.desktop "$m" 2>/dev/null || true
+        done
+    fi
+    command -v update-desktop-database >/dev/null 2>&1 && \
+        update-desktop-database "$APPDIR" 2>/dev/null || true
+) || echo "!! desktop integration failed - not fatal"
+
 cat <<EOF
 
 Done.

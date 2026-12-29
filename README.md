@@ -171,6 +171,30 @@ ls -l /proc/$(pgrep -n -f mpv)/fd | grep video
 You should see the rkvdec node (H.264/HEVC/VP9) or the AV1 node. If you
 see nothing, mpv is decoding in software.
 
+### File managers (Nautilus & friends)
+
+`build.sh` also points a user-level `mpv.desktop` (in
+`~/.local/share/applications/`) at the wrapper and registers it as the
+default handler for common video types (`video/mp4`, `video/x-matroska`,
+`video/x-msvideo`, `video/quicktime`, `video/webm`, …), so double-clicking a
+video in Nautilus, Thunar, … launches the VPU build — the system mpv stays
+untouched. Verified 2026-12-29: `xdg-open file.mp4` starts the wrapper and
+mpv opens the rkvdec node.
+
+To redo the registration by hand on an existing setup:
+
+```sh
+for m in video/mp4 video/x-matroska video/x-msvideo video/quicktime \
+         video/webm video/mpeg video/mp2t video/3gpp; do
+    xdg-mime default mpv.desktop "$m"
+done
+update-desktop-database ~/.local/share/applications
+```
+
+(If `~/.local/share/applications/mpv.desktop` still points at
+`/usr/bin/mpv`, copy it from there and change its `Exec`/`TryExec` to
+`~/.local/bin/mpv` — `build.sh` does this automatically.)
+
 ---
 
 ## 4. Rebuilding from scratch (for other Rock 5B / RK3588 boards)

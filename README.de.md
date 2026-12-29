@@ -176,6 +176,30 @@ ls -l /proc/$(pgrep -n -f mpv)/fd | grep video
 Es sollte der rkvdec-Knoten (H.264/HEVC/VP9) oder der AV1-Knoten auftauchen.
 Wenn nichts sichtbar ist, dekodiert mpv in Software.
 
+### Dateimanager (Nautilus & Co.)
+
+`build.sh` richtet außerdem eine benutzerdefinierte `mpv.desktop` (in
+`~/.local/share/applications/`) auf den Wrapper ein und trägt sie als
+Standard-Anwendung für gängige Video-Typen ein (`video/mp4`,
+`video/x-matroska`, `video/x-msvideo`, `video/quicktime`, `video/webm`, …) —
+ein Doppelklick auf ein Video in Nautilus, Thunar, … startet damit den
+VPU-Build; das System-mpv bleibt unberührt. Verifiziert am 29.12.2026:
+`xdg-open file.mp4` startet den Wrapper, mpv öffnet den rkvdec-Knoten.
+
+Die Eintragung auf einem bestehenden System nachträglichholen:
+
+```sh
+for m in video/mp4 video/x-matroska video/x-msvideo video/quicktime \
+         video/webm video/mpeg video/mp2t video/3gpp; do
+    xdg-mime default mpv.desktop "$m"
+done
+update-desktop-database ~/.local/share/applications
+```
+
+(Zeigt `~/.local/share/applications/mpv.desktop` noch auf `/usr/bin/mpv`,
+dort die `Exec`-/`TryExec`-Zeilen auf `~/.local/bin/mpv` ändern — `build.sh`
+macht das automatisch.)
+
 ---
 
 ## 4. Neuer Aufbau von Grund auf (für andere Rock-5B-/RK3588-Boards)
