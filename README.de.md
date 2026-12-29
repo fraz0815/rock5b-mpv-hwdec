@@ -5,7 +5,7 @@ Englische Fassung: [README.md](README.md)
 ![CPU-Last nach Codec: H.264 46%→5%, HEVC 72%→7%, AV1 82%→4% eines CPU-Kerns, Software vs. VPU-Hardware-Dekodierung](docs/comparison.png)
 
 **H.264, HEVC, VP9, MPEG-2, VP8 und AV1** werden auf dem RK3588 auf dem
-Videoprozessor (VPU) anstelle der CPU-Kerns dekodiert — mit Mainline-Kernels
+Videoprozessor (VPU) anstelle der CPU-Kerne dekodiert — mit Mainline-Kernels
 (upstream). Sollte auf anderen RK3588/RK3588S-Boards mit upstream-Kernel
 genauso funktionieren.
 
@@ -15,6 +15,41 @@ Desktop. Verifiziert 28./29.12.2026.
 
 Gemessen bei 1080p30 (Anteil an einem CPU-Kern, Software → Hardware zero-copy):
 **H.264 46 % → 5 %, HEVC 72 % → 7 %, AV1 82 % → 4 %**.
+
+## Skalierung über Auflösungen und Codecs
+
+![VPU-Dekodierlast nach Auflösung und Codec: AVC und AV1 von 1080p30 bis 2160p60, alle zwischen 4 und 8 Prozent eines CPU-Kerns](docs/scaling.png)
+
+Komplette Matrix — Anteil an einem CPU-Kern, 10-s-testsrc2-Clips, Software
+vs. zero-copy-VPU:
+
+| Auflösung  | H.264 Software | H.264 VPU | AV1 Software | AV1 VPU |
+|------------|----------------|-----------|--------------|---------|
+| 1080p30    | 37 %           | **5 %**   | 68 %         | **5 %** |
+| 1080p60    | 53 %           | **7 %**   | 103 %        | **7 %** |
+| 1440p30    | 60 %           | **6 %**   | 99 %         | **4 %** |
+| 1440p60    | 69 %           | **6 %**   | 162 %        | **6 %** |
+| 2160p30    | 55 %           | **5 %**   | 187 %        | **4 %** |
+| 2160p60    | 168 %          | **8 %**   | 324 %        | **6 %** |
+
+Software-Dekodierung skaliert mit der Pixelzahl (4K60 AV1 ≈ 3,2 Kerne), der
+VPU nicht: **4–8 % eines Kerns bei jeder Auflösung**, bis 4K60. H.264 läuft
+auf rkvdec, AV1 auf dem separaten AV1-VPU-Knoten. (Die Werte stammen aus
+einem konsistenten Messdurchlauf, 29.12.2026; Software-Werte schwanken
+zwischen Durchläufen um etwa ±10 Punkte je nach Systemlast — die VPU-Werte
+sind stabil.)
+
+### Wie ist es mit Browsern?
+
+Chromium (Debian-Build 156, mit VAAPI- + V4L2-Dekode-Stacks) bei 1080p60:
+H.264 ≈ 98 %, AV1 ≈ 137 % eines CPU-Kerns — also **Software-Dekodierung**.
+Die Feature `PreferV4L2VideoAcceleration` (dokumentiert in
+`/etc/chromium.d/armbian-flags`) erreicht den V4L2-Backend auf Kernel 7.3.10
+in Headless-Tests nicht: VAAPI scheitert (kein Treiber für die RK3588-VPU),
+und der V4L2-Backend wird nie versucht. Google Chrome hat überhaupt keinen
+V4L2/VAAPI-Dekodierungspfad für Rockchip. Zurzeit kann also kein Browser die
+RK3588-VPU nutzen — für 4K60 ist dieser mpv-Build die einzige Option, die
+die Kerne frei lässt.
 
 ## Schnellstart
 

@@ -15,6 +15,38 @@ desktop. Verified 2026-12-28/29.
 Measured on 1080p30 (share of one CPU core, software → hardware zero-copy):
 **H.264 46 % → 5 %, HEVC 72 % → 7 %, AV1 82 % → 4 %**.
 
+## Scaling across resolutions and codecs
+
+![VPU decode load by resolution and codec: AVC and AV1 from 1080p30 to 2160p60, all between 4 and 8 percent of one CPU core](docs/scaling.png)
+
+Full matrix — share of one CPU core, 10 s testsrc2 clips, software vs zero-copy VPU:
+
+| Resolution | H.264 software | H.264 VPU | AV1 software | AV1 VPU |
+|------------|----------------|-----------|--------------|---------|
+| 1080p30    | 37 %           | **5 %**   | 68 %         | **5 %** |
+| 1080p60    | 53 %           | **7 %**   | 103 %        | **7 %** |
+| 1440p30    | 60 %           | **6 %**   | 99 %         | **4 %** |
+| 1440p60    | 69 %           | **6 %**   | 162 %        | **6 %** |
+| 2160p30    | 55 %           | **5 %**   | 187 %        | **4 %** |
+| 2160p60    | 168 %          | **8 %**   | 324 %        | **6 %** |
+
+Software decode scales with pixel count (4K60 AV1 ≈ 3.2 cores), the VPU does
+not care: **4–8 % of one core at any resolution**, up to 4K60. H.264 runs on
+rkvdec, AV1 on the separate AV1 VPU node. (Numbers above are one consistent
+measurement run, 2026-12-29; software figures vary by roughly ±10 points
+between runs depending on system load — the VPU figures are stable.)
+
+### What about browsers?
+
+Chromium (Debian build 156, which ships the VAAPI + V4L2 decoder stacks) at
+1080p60: H.264 ≈ 98 %, AV1 ≈ 137 % of one core — i.e. **software decoding**.
+The `PreferV4L2VideoAcceleration` feature (documented in
+`/etc/chromium.d/armbian-flags`) does not reach the V4L2 backend on kernel
+7.3.10 in headless tests: VAAPI fails (no driver for the RK3588 VPU) and the
+V4L2 backend is never attempted. Google Chrome has no V4L2/VAAPI decode path
+for Rockchip at all. So at the moment no browser can use the RK3588 VPU —
+for 4K60, this mpv build is the only option that leaves the cores free.
+
 ## Quick start
 
 ```sh

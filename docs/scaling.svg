@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="680" viewBox="0 0 900 680" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="900" height="680" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="46" font-size="22" font-weight="bold" fill="#1a1a1a">Rock 5B (RK3588) — VPU decode load by resolution &amp; codec</text>
+  <text x="40" y="74" font-size="15" fill="#666666">Zero-copy (dmabuf-wayland), share of one CPU core (100% = one core fully busy). Lower is better.</text>
+
+  <!-- Legend -->
+  <rect x="560" y="92" width="22" height="16" rx="3" fill="#4f9e63"/>
+  <text x="590" y="105" font-size="14" fill="#333333">AVC (H.264)</text>
+  <rect x="700" y="92" width="22" height="16" rx="3" fill="#5b9bd5"/>
+  <text x="730" y="105" font-size="14" fill="#333333">AV1</text>
+
+  <!-- ===== 1080p30 group ===== -->
+  <text x="210" y="162" font-size="15" font-weight="bold" fill="#1a1a1a" text-anchor="end">1080p30</text>
+  <rect x="230" y="135" width="350" height="24" rx="4" fill="#4f9e63"/>
+  <text x="590" y="152" font-size="14" font-weight="bold" fill="#3c7d4d">5%</text>
+  <rect x="230" y="165" width="350" height="24" rx="4" fill="#5b9bd5"/>
+  <text x="590" y="182" font-size="14" font-weight="bold" fill="#3a77ad">5%</text>
+
+  <!-- ===== 1080p60 group ===== -->
+  <text x="210" y="242" font-size="15" font-weight="bold" fill="#1a1a1a" text-anchor="end">1080p60</text>
+  <rect x="230" y="215" width="490" height="24" rx="4" fill="#4f9e63"/>
+  <text x="730" y="232" font-size="14" font-weight="bold" fill="#3c7d4d">7%</text>
+  <rect x="230" y="245" width="490" height="24" rx="4" fill="#5b9bd5"/>
+  <text x="730" y="262" font-size="14" font-weight="bold" fill="#3a77ad">7%</text>
+
+  <!-- ===== 1440p30 group ===== -->
+  <text x="210" y="322" font-size="15" font-weight="bold" fill="#1a1a1a" text-anchor="end">1440p30</text>
+  <rect x="230" y="295" width="420" height="24" rx="4" fill="#4f9e63"/>
+  <text x="660" y="312" font-size="14" font-weight="bold" fill="#3c7d4d">6%</text>
+  <rect x="230" y="325" width="280" height="24" rx="4" fill="#5b9bd5"/>
+  <text x="520" y="342" font-size="14" font-weight="bold" fill="#3a77ad">4%</text>
+
+  <!-- ===== 1440p60 group ===== -->
+  <text x="210" y="402" font-size="15" font-weight="bold" fill="#1a1a1a" text-anchor="end">1440p60</text>
+  <rect x="230" y="375" width="420" height="24" rx="4" fill="#4f9e63"/>
+  <text x="660" y="392" font-size="14" font-weight="bold" fill="#3c7d4d">6%</text>
+  <rect x="230" y="405" width="420" height="24" rx="4" fill="#5b9bd5"/>
+  <text x="660" y="422" font-size="14" font-weight="bold" fill="#3a77ad">6%</text>
+
+  <!-- ===== 2160p30 group ===== -->
+  <text x="210" y="482" font-size="15" font-weight="bold" fill="#1a1a1a" text-anchor="end">2160p30</text>
+  <rect x="230" y="455" width="350" height="24" rx="4" fill="#4f9e63"/>
+  <text x="590" y="472" font-size="14" font-weight="bold" fill="#3c7d4d">5%</text>
+  <rect x="230" y="485" width="280" height="24" rx="4" fill="#5b9bd5"/>
+  <text x="520" y="502" font-size="14" font-weight="bold" fill="#3a77ad">4%</text>
+
+  <!-- ===== 2160p60 group ===== -->
+  <text x="210" y="562" font-size="15" font-weight="bold" fill="#1a1a1a" text-anchor="end">2160p60</text>
+  <rect x="230" y="535" width="560" height="24" rx="4" fill="#4f9e63"/>
+  <text x="800" y="552" font-size="14" font-weight="bold" fill="#3c7d4d">8%</text>
+  <rect x="230" y="565" width="420" height="24" rx="4" fill="#5b9bd5"/>
+  <text x="660" y="582" font-size="14" font-weight="bold" fill="#3a77ad">6%</text>
+
+  <!-- Footer -->
+  <text x="40" y="622" font-size="14" fill="#666666">The VPU stays flat (4–8%) from 1080p30 all the way to 4K60 — resolution and frame rate barely matter.</text>
+  <text x="40" y="642" font-size="14" fill="#666666">Software decode of the same clips costs 37–324% of one core (full table in README). H.264 uses rkvdec,</text>
+  <text x="40" y="662" font-size="14" fill="#666666">AV1 the separate AV1 VPU. Kernel 7.3.10-edge-rockchip64, testsrc2 clips. Reproduce: see README.md.</text>
+</svg>
